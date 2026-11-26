@@ -33,11 +33,11 @@ python hardware/tools/export_fab.py        # DRC gate + manufacturing files
 python hardware/tools/preview_case.py      # case STLs, fit check, preview (needs manifold3d, trimesh, matplotlib)
 ```
 
-Status on 2026-11-11:
-- **Schematic:** ERC 0 errors, 0 warnings. Netlist check: 56 nets and 276 pins match the design.
+Status on 2026-11-26:
+- **Schematic:** ERC 0 errors, 0 warnings. Netlist check: all designed nets and pins match.
 - **Board:** fully routed. KiCad DRC with schematic parity: **0 violations, 0 unconnected
   nets, 0 parity issues.** 4 layers, 1.0 mm, 83 footprints (74 fitted), about 1.3 m of
-  track and 159 vias.
+  track and 160 vias.
 - **Case:** both parts watertight; no interference between the case and any placed part
   or the battery.
 - **Pinouts:** all 5 custom symbols checked against the vendor datasheets.
@@ -87,16 +87,42 @@ Outside: 39.4 × 57.0 × 11.6 mm including the strap bars (45.4 mm long without 
 |---|---|
 | `wearable_revA_gerbers.zip` | Gerbers for all 4 copper layers, mask, paste, silkscreen, outline, plus PTH and NPTH drill files. |
 | `wearable_revA_cpl.csv` | Component placement in JLCPCB's column layout (72 top, 2 bottom). |
-| `wearable_revA_bom.csv` | BOM in JLCPCB's column layout. **The LCSC column is still empty.** |
+| `wearable_revA_bom.csv` | BOM in JLCPCB's column layout: 41 lines, 74 parts, every line with an LCSC number. |
 | `wearable_revA_schematic.pdf`, `board_top.png`, `board_bottom.png`, `wearable_revA_board.step` | Reference. |
 
-Order settings: 4 layers, 1.0 mm, ENIG (the electrode and test pads are bare), assembly
-on both sides.
+Order settings: 4 layers, 1.0 mm, ENIG (the electrode and test pads are bare), **Standard**
+PCBA with assembly on both sides (Economic PCBA is single-sided).
+
+### Parts and stock (checked on jlcpcb.com, 2026-11-26)
+
+The LCSC numbers live in the `LCSC` table at the end of `tools/gen_schematic.py`; the
+generator refuses to run if a fitted part has none. 14 lines are JLCPCB *basic* parts
+(no setup fee) and 27 are *extended* (a small per-part loading fee each).
+
+| Status | Parts |
+|---|---|
+| **0 in stock: pre-order first** | U1 MDBT50Q-1MV2 (C5118826), U7 MAXM86161AEFD+T (C54021201). Pre-order them into your JLCPCB parts library, then place the PCBA order. Lead time and price are quoted at pre-order. |
+| Thin stock (fine for a 5–10 board batch) | U10 LPV812 (C2057772, 107), R22 392k 0.1 % (C4016259, 124), R19 402k 0.1 % (C4122762, 882) |
+| In stock | Everything else: from 556 (TPS62840) to millions (basic passives). |
+
+Changes made to fit JLCPCB's catalogue:
+- **Crystal:** the FC-135 9 pF variant isn't stocked. The design now uses the basic FC-135 12.5 pF
+  (C32346, 503k in stock) with 20 pF load caps (C10/C11, Nordic's 2·CL − Cstray).
+- **R17:** 909k at 0.1 % isn't made in 0402. It's 1 % now; firmware measures both
+  divider nodes, so the EDA reading doesn't depend on it.
+- **RGB LED:** NationStar FC-B1010RGBT-HG (C158099, 1 × 1 mm). Its green/blue Vf is
+  2.2–3.2 V at 2 mA, so it stays lit from the battery; the original 3.2 × 2.7 mm part needed
+  3.5–3.9 V. New footprint drawn from its datasheet.
+- **MAXM86161 → MAXM86161AEFD+T:** the A version is the one JLCPCB lists; same pinout and
+  land pattern.
+- **10 nF C0G (C22):** TDK C76599; the cheaper Fenghua part had 1 in stock.
+- **Merged lines:** every 4.7 µF is the 25 V part and every 10 µF the 25 V basic part.
+- **Test points:** TP1–TP5 are bare pads, now marked "do not place" so they're out of the BOM and placement file.
 
 ## Review before ordering
 
-1. **LCSC part numbers and stock** for all 48 BOM lines. The MAXM86161, MDBT50Q and
-   BQ25180 may not be stocked by JLCPCB and may need to be consigned or hand-soldered.
+1. **Pre-order U1 and U7** (above) and wait for them to arrive in your parts library. Re-check
+   stock of the thin lines on the day you order.
 2. **Fab capability:** 0.2 mm via drills, 0.1 mm clearance and the 0.4 mm-pitch BQ25180
    are inside JLCPCB's published 4-layer limits but can add cost. Confirm when quoting.
 3. **Placement rotations** in JLCPCB's preview: their rotation convention differs from

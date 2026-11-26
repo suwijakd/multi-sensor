@@ -1786,7 +1786,16 @@
 				)
 			)
 		)
-		(property "MPN" "MAXM86161EFD+"
+		(property "LCSC" "C54021201"
+			(at 44.45 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MAXM86161AEFD+T"
 			(at 44.45 58.42 0)
 			(hide yes)
 			(effects
@@ -2408,6 +2417,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C25741"
+			(at 78.74 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Module stays in shutdown (LDO off) until firmware drives PPG_EN high"
 			(at 78.74 55.88 0)
 			(hide yes)
@@ -2594,6 +2612,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C52923"
+			(at 87.63 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "VLDO bypass, 1 uF to GND_ANA"
 			(at 87.63 57.15 0)
 			(hide yes)
@@ -2769,6 +2796,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C52923"
+			(at 96.52 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "VREF bypass, 1 uF to GND_ANA"
 			(at 96.52 57.15 0)
 			(hide yes)
@@ -2908,7 +2944,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 25V"
 			(at 109.22 49.53 0)
 			(effects
 				(font
@@ -2936,6 +2972,15 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 105.41 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
 			(at 105.41 52.07 0)
 			(hide yes)
 			(effects
@@ -3174,6 +3219,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 114.3 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3368e67e-84db-558a-af4a-1b904fde5cbb")
 		)
@@ -3387,6 +3441,15 @@
 			)
 		)
 		(property "Description" "6-axis IMU (accel + gyro), 2 KB FIFO, I2C/SPI. LGA-14 2.5x3.0 mm, pin-compatible with BMI160"
+			(at 154.94 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2836813"
 			(at 154.94 60.96 0)
 			(hide yes)
 			(effects
@@ -4127,6 +4190,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 176.53 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "VDD"
 			(at 176.53 52.07 0)
 			(hide yes)
@@ -4357,6 +4429,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 185.42 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "VDDIO"
 			(at 185.42 52.07 0)
 			(hide yes)
@@ -4579,6 +4660,15 @@
 			)
 		)
 		(property "Description" "Digital Temperature Sensor with I2C/SMBus Interface, 16 bits, ±0.3°C, one-shot conversion, alert, nist traceable, EEPROM, WSON"
+			(at 222.25 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C699536"
 			(at 222.25 58.42 0)
 			(hide yes)
 			(effects
@@ -5011,6 +5101,15 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 255.27 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 255.27 52.07 0)
 			(hide yes)
 			(effects

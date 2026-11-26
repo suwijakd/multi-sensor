@@ -3857,6 +3857,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C165948"
+			(at 27.94 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "MPN" "TYPE-C-31-M-12"
 			(at 27.94 66.04 0)
 			(hide yes)
@@ -4351,6 +4360,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C25905"
+			(at 62.23 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "UFP Rd pull-down: 5 V default USB power"
 			(at 62.23 52.07 0)
 			(hide yes)
@@ -4526,6 +4544,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C25905"
+			(at 69.85 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6aee5ebf-bb63-5f54-b77f-c5235b3eb888")
 		)
@@ -4684,6 +4711,15 @@
 			)
 		)
 		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+			(at 93.98 53.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7519"
 			(at 93.98 53.34 0)
 			(hide yes)
 			(effects
@@ -5027,6 +5063,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C17168"
+			(at 116.84 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Raytac MDBT50Q USB reference fits 27R here; Nordic's nRF52840 reference uses none. Start with 0R"
 			(at 116.84 57.15 0)
 			(hide yes)
@@ -5158,6 +5203,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C17168"
+			(at 124.46 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "See R25"
 			(at 124.46 57.15 0)
 			(hide yes)
@@ -5281,6 +5335,15 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 132.08 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C69335"
 			(at 132.08 52.07 0)
 			(hide yes)
 			(effects
@@ -5795,6 +5858,15 @@
 			)
 		)
 		(property "Description" "1-cell linear charger, power path, I2C (0x6A), ship mode. DSBGA-8 (YBG) 1.6x1.1 mm"
+			(at 191.77 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3682423"
 			(at 191.77 55.88 0)
 			(hide yes)
 			(effects
@@ -6338,6 +6410,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C77131"
+			(at 227.33 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "MPN" "NCP15XH103F03RC"
 			(at 227.33 55.88 0)
 			(hide yes)
@@ -6523,6 +6604,15 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 236.22 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
 			(at 236.22 52.07 0)
 			(hide yes)
 			(effects
@@ -6753,6 +6843,15 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 246.38 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
 			(at 246.38 52.07 0)
 			(hide yes)
 			(effects
@@ -7204,6 +7303,15 @@
 			)
 		)
 		(property "Description" "1-cell Li-ion fuel gauge, ModelGauge, I2C (0x36). TDFN-8 2x2 mm"
+			(at 304.8 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2682616"
 			(at 304.8 55.88 0)
 			(hide yes)
 			(effects
@@ -7881,6 +7989,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 341.63 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2efe0c03-a93b-5d88-b0cc-772b96e72c44")
 		)
@@ -8094,6 +8211,15 @@
 			)
 		)
 		(property "Description" "60 nA Iq 750 mA step-down converter, VSET-programmed output. VSON-8 1.5x2 mm (DLC)"
+			(at 39.37 132.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2071859"
 			(at 39.37 132.08 0)
 			(hide yes)
 			(effects
@@ -8714,6 +8840,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C17168"
+			(at 72.39 134.62 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "VSET=GND selects 1.8 V (datasheet Table 1). Fit an E96 resistor here to change VOUT. <100 pF on VSET"
 			(at 72.39 134.62 0)
 			(hide yes)
@@ -8889,6 +9024,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C337893"
+			(at 77.47 132.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "MPN" "DFE201612E-2R2M=P2"
 			(at 77.47 132.08 0)
 			(hide yes)
@@ -9046,7 +9190,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7u"
+		(property "Value" "4.7u 25V"
 			(at 88.9 125.73 0)
 			(effects
 				(font
@@ -9074,6 +9218,15 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 85.09 128.27 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C69335"
 			(at 85.09 128.27 0)
 			(hide yes)
 			(effects
@@ -9276,7 +9429,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "10u 25V"
 			(at 97.79 125.73 0)
 			(effects
 				(font
@@ -9304,6 +9457,15 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 93.98 128.27 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96446"
 			(at 93.98 128.27 0)
 			(hide yes)
 			(effects
@@ -9628,7 +9790,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "260b1c30-2b7d-5e8c-81d5-d0919694c734")
 		(property "Reference" "TP1"
 			(at 119.38 123.19 0)
@@ -9770,7 +9932,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0ead3f87-4997-5b53-b09b-46caed55e0a3")
 		(property "Reference" "TP2"
 			(at 125.73 123.19 0)
@@ -9912,7 +10074,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "e274384f-fd56-53c6-afbe-75e994852e30")
 		(property "Reference" "TP3"
 			(at 132.08 123.19 0)
@@ -10054,7 +10216,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "dff2a60e-a442-5775-a6c6-6ac812efaea2")
 		(property "Reference" "TP4"
 			(at 139.7 123.19 0)
@@ -10196,7 +10358,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "c7f8690a-c344-5f20-9ddc-bcf1fc6cff8c")
 		(property "Reference" "TP5"
 			(at 146.05 123.19 0)

@@ -265,13 +265,13 @@
  },
  {
   "ref": "D1",
-  "footprint": "LED_RGB_1210",
+  "footprint": "LED_RGB_NationStar_FC-B1010_1.0x1.0mm",
   "side": "top",
-  "x0": 5.9,
-  "y0": 5.2,
-  "x1": 10.9,
-  "y1": 8.0,
-  "height": 1.0,
+  "x0": 7.85,
+  "y0": 6.05,
+  "x1": 8.95,
+  "y1": 7.15,
+  "height": 0.85,
   "tht": []
  },
  {

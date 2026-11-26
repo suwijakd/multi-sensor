@@ -357,7 +357,11 @@ def _project_rule_severities():
 
 # --------------------------------------------------------------------------- #
 def route(passes="40"):
-    """Autoroute with Freerouting 1.9.0 (the 2.x releases stalled on this board), then import."""
+    """Autoroute with Freerouting 1.9.0 (the 2.x releases stalled on this board), then import.
+
+    Always re-places first, so the router input (DSN) matches the current netlist and footprints.
+    """
+    place()
     if os.path.exists(SES):
         os.remove(SES)
     cmd = [JAVA, "-jar", FREEROUTING, "-de", DSN, "-do", SES, "-mp", passes, "-mt", "1", "-da", "-dct", "0"]
@@ -752,7 +756,7 @@ HEIGHTS = {
     "VSON-8_1.5x2mm_P0.5mm": 1.0, "L_Changjiang_FTC201612S": 1.2,
     "WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm": 0.8, "WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm": 0.8,
     "Bosch_LGA-14_3x2.5mm_P0.5mm": 0.85, "MAXM86161_OLGA-14_2.9x4.3mm": 1.4,
-    "Crystal_SMD_3215-2Pin_3.2x1.5mm": 0.9, "LED_RGB_1210": 1.0, "Texas_DPY0002A_0.6x1mm_P0.65mm": 0.4,
+    "Crystal_SMD_3215-2Pin_3.2x1.5mm": 0.9, "LED_RGB_NationStar_FC-B1010_1.0x1.0mm": 0.85, "Texas_DPY0002A_0.6x1mm_P0.65mm": 0.4,
     "Raytac_MDBT50Q": BG.H_MODULE, "USB_C_Receptacle_HRO_TYPE-C-31-M-12": BG.H_USB,
     "JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal": 2.95, "SW_SPST_B3U-1000P": BG.H_SW,
     "TestPoint_Pad_D1.0mm": 0.05, "TestPads_1x06_P2.54mm": 0.05,

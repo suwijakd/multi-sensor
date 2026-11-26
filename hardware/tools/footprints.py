@@ -8,7 +8,7 @@ Each footprint cites the vendor drawing it was built from. Run:
 import os
 import uuid
 
-from sexpr import Q, dumps
+from sexpr import Q, dumps, find
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "kicad", "wearable.pretty"))
@@ -156,9 +156,38 @@ def test_pads_1x06():
                      "test pads SWD pogo", pads, 14.6, 1.9)
 
 
+def nationstar_rgb_1010():
+    """NationStar FC-B1010RGBT-HG, 1.0 x 1.0 x 0.85 mm common-anode RGB LED (LCSC C158099).
+
+    Datasheet (2024-07-25, p.5): seen from the top, pin 1 (+, common anode) is
+    top-right, 2 = red cathode bottom-right, 3 = green cathode bottom-left,
+    4 = blue cathode top-left. Recommended land: 0.30 x 0.30 mm pads, 0.35 mm gaps.
+    Pad NUMBERS follow the KiCad LED_RABG symbol (1 RK, 2 A, 3 BK, 4 GK) so the
+    netlist lands on the right corners: A top-right, RK bottom-right, GK
+    bottom-left, BK top-left. The silkscreen dot marks the anode corner (part pin 1).
+    """
+    name = "LED_RGB_NationStar_FC-B1010_1.0x1.0mm"
+    c = 0.325
+    pads = [smd_pad("2", c, -c, 0.30, 0.30, name=name),    # common anode (part pin 1)
+            smd_pad("1", c, c, 0.30, 0.30, name=name),     # red cathode (part pin 2)
+            smd_pad("4", -c, c, 0.30, 0.30, name=name),    # green cathode (part pin 3)
+            smd_pad("3", -c, -c, 0.30, 0.30, name=name)]   # blue cathode (part pin 4)
+    fp = footprint(name, "NationStar FC-B1010RGBT-HG 1.0x1.0 mm common-anode RGB LED; "
+                         "pin-1 (anode) dot at top-right. LCSC C158099",
+                   "LED RGB 1010 NationStar", pads, 1.0, 1.0, courtyard=0.2)
+    # footprint() puts its pin-1 dot at top-left; move it to the anode corner (top-right)
+    for item in fp:
+        if isinstance(item, list) and item and item[0] == "fp_circle" and find(item, "layer")[1] == "F.SilkS":
+            ctr, end = find(item, "center"), find(item, "end")
+            dx = end[1] - ctr[1]
+            ctr[1] = -ctr[1]
+            end[1] = ctr[1] + dx
+    return fp
+
+
 def write_all():
     os.makedirs(OUT, exist_ok=True)
-    for fn in (bq25180_ybg, maxm86161_olga, battery_pads, test_pads_1x06):
+    for fn in (bq25180_ybg, maxm86161_olga, battery_pads, test_pads_1x06, nationstar_rgb_1010):
         fp = fn()
         path = os.path.join(OUT, str(fp[1]) + ".kicad_mod")
         with open(path, "w", encoding="utf-8", newline="\n") as f:

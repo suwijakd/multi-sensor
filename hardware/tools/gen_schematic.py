@@ -53,7 +53,8 @@ def C(ref, value, a, b, sheet, group, fp=C0402, **kw):
 
 
 def TP(ref, net, sheet, group, fp=TP1MM):
-    return d.add(Part(ref, "Connector:TestPoint", net, fp, {"1": net}, sheet=sheet, group=group))
+    # bare copper pads: nothing is placed, so they stay out of the BOM and the placement file
+    return d.add(Part(ref, "Connector:TestPoint", net, fp, {"1": net}, sheet=sheet, group=group, dnp=True))
 
 
 def FLAG(ref, net, sheet, group):
@@ -118,8 +119,8 @@ R("R3", "0", "BUCK_VSET", "GND", S, g,
 d.add(Part("L1", "Device:L", "2.2u", "Inductor_SMD:L_Changjiang_FTC201612S", {"1": "BUCK_SW", "2": "+1V8"},
            sheet=S, group=g, mpn="DFE201612E-2R2M=P2", manufacturer="Murata",
            note="Datasheet reference part: 2.2 uH, 116 mOhm, 2016"))
-C("C5", "4.7u", "VSYS", "GND", S, g, fp=C0603, note="CIN: 4.7 uF required at VIN")
-C("C6", "10u", "+1V8", "GND", S, g, fp=C0603)
+C("C5", "4.7u 25V", "VSYS", "GND", S, g, fp=C0603, note="CIN: 4.7 uF required at VIN")
+C("C6", "10u 25V", "+1V8", "GND", S, g, fp=C0603)
 FLAG("#FLG05", "+1V8", S, g)
 
 g = "Power test points"
@@ -156,15 +157,16 @@ d.add(Part("U1", "RF_Module:MDBT50Q-1MV2", "MDBT50Q-1MV2", "RF_Module:Raytac_MDB
                "P1.13", "P1.14"],
            sheet=S, group=g, mpn="MDBT50Q-1MV2", manufacturer="Raytac",
            note="Normal-voltage mode: VDD=VDDH=1.8 V from the buck, DCCH unused. Antenna keep-out per Raytac datasheet"))
-C("C7", "10u", "+1V8", "GND", S, g, fp=C0603)
+C("C7", "10u 25V", "+1V8", "GND", S, g, fp=C0603)
 C("C8", "100n", "+1V8", "GND", S, g)
-C("C9", "4.7u", "VBUS", "GND", S, g, fp=C0603, note="nRF52840 VBUS decoupling")
+C("C9", "4.7u 25V", "VBUS", "GND", S, g, fp=C0603, note="nRF52840 VBUS decoupling")
 
 g = "32.768 kHz crystal"
-d.add(Part("Y1", "Device:Crystal", "32.768k 9pF", "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
-           {"1": "XL1", "2": "XL2"}, sheet=S, group=g, mpn="FC-135 32.768kHz 9pF", manufacturer="Epson"))
-C("C10", "12p", "XL1", "GND", S, g, note="C0G. C = 2*CL - Cpcb - Cpin")
-C("C11", "12p", "XL2", "GND", S, g, note="C0G")
+d.add(Part("Y1", "Device:Crystal", "32.768k 12.5pF", "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
+           {"1": "XL1", "2": "XL2"}, sheet=S, group=g, mpn="Q13FC13500004", manufacturer="Epson",
+           note="FC-135, CL 12.5 pF, +/-20 ppm (JLCPCB basic part)"))
+C("C10", "20p", "XL1", "GND", S, g, note="C0G. C = 2*CL - Cpcb - Cpin = 25 - ~1 - ~4 pF (Nordic formula)")
+C("C11", "20p", "XL2", "GND", S, g, note="C0G")
 
 g = "QSPI flash 16 MB (1.8 V)"
 d.add(Part("U6", "Memory_Flash:W25Q128JVS", "W25Q128JW", "Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm",
@@ -197,9 +199,11 @@ d.add(Part("SW2", "Switch:SW_Push", "USER", "Button_Switch_SMD:SW_SPST_B3U-1000P
            note="Pressed by a post on a flexing tab in the lid"))
 
 g = "RGB status LED (anode on VSYS, low-side FETs)"
-d.add(Part("D1", "Device:LED_RABG", "RGB CA", "LED_SMD:LED_RGB_1210",
+d.add(Part("D1", "Device:LED_RABG", "RGB CA", "wearable:LED_RGB_NationStar_FC-B1010_1.0x1.0mm",
            {"A": "VSYS", "RK": "LED_RK", "GK": "LED_GK", "BK": "LED_BK"}, sheet=S, group=g,
-           note="Common anode. Green/blue need more than 1.8 V, so the LED runs from VSYS"))
+           mpn="FC-B1010RGBT-HG", manufacturer="NationStar",
+           note="Common anode, 1 x 1 mm. Green/blue Vf 2.2-3.2 V at 2 mA, so they stay lit from the battery. "
+                "Abs max 10 mA per colour; these resistors give at most ~3.6 mA at VSYS 4.5 V"))
 R("R11", "1.5k", "LED_RK", "LED_RD", S, g)
 R("R12", "470", "LED_GK", "LED_GD", S, g)
 R("R13", "470", "LED_BK", "LED_BD", S, g)
@@ -218,13 +222,13 @@ d.add(Part("U7", "wearable:MAXM86161", "MAXM86161", customlib.CUSTOM["MAXM86161"
            {"VLED": "VSYS", "LDO_EN": "PPG_EN", "SDA": "I2C_SDA", "SCL": "I2C_SCL", "INTB": "PPG_INT",
             "VLDO": "PPG_VLDO", "VREF": "PPG_VREF", "PGND": "GND", "GND_DIG": "GND", "GND_ANA": "GND"},
            nc=["GPIO", "NC_LED1", "NC_LED2", "NC_LED3"], sheet=S, group=g,
-           mpn="MAXM86161EFD+", manufacturer="Analog Devices",
+           mpn="MAXM86161AEFD+T", manufacturer="Analog Devices",
            note="I2C 0x62, VIH 1.4 V. Single supply VLED 3.0-5.5 V. Pins 6-8: solder, connect to nothing. "
                 "MAXM86161AEFD+ is a drop-in alternative. Bottom side, under the case window"))
 R("R24", "100k", "PPG_EN", "GND", S, g, note="Module stays in shutdown (LDO off) until firmware drives PPG_EN high")
 C("C13", "1u", "PPG_VLDO", "GND", S, g, note="VLDO bypass, 1 uF to GND_ANA")
 C("C24", "1u", "PPG_VREF", "GND", S, g, note="VREF bypass, 1 uF to GND_ANA")
-C("C14", "10u", "VSYS", "GND", S, g, fp=C0603, note="VLED bypass: 10 uF to PGND, close to pin 5")
+C("C14", "10u 25V", "VSYS", "GND", S, g, fp=C0603, note="VLED bypass: 10 uF to PGND, close to pin 5")
 C("C15", "100n", "VSYS", "GND", S, g)
 
 g = "IMU: BMI270 (I2C 0x68)"
@@ -248,7 +252,8 @@ C("C18", "100n", "+1V8", "GND", S, g)
 # =========================================================================== #
 S = "EDA"
 g = "Reference divider: 0.90 V (TIA) and 0.40 V (excitation)"
-R("R17", "909k 0.1%", "+1V8", "EDA_VREF", S, g)
+R("R17", "909k 1%", "+1V8", "EDA_VREF", S, g,
+  note="1 % is enough: firmware measures EDA_VREF and EDA_VEXC_SET with the ADC. 909k 0.1 % is not made in 0402")
 R("R18", "499k 0.1%", "EDA_VREF", "EDA_VEXC_SET", S, g)
 R("R19", "402k 0.1%", "EDA_VEXC_SET", "GND", S, g, note="Skin sees 0.90 - 0.40 = 0.50 V")
 C("C19", "100n", "EDA_VREF", "GND", S, g)
@@ -294,7 +299,48 @@ d.note("root", "Rev A - wearable-size board (36 x 42 mm). Generated from hardwar
        "I2C bus (400 kHz, 1.8 V): BQ25180 0x6A, MAX17048 0x36, MAXM86161 0x62, BMI270 0x68, TMP117 0x48.\n"
        "Custom symbol pinouts checked against vendor datasheets (see tools/customlib.py). "
        + ("UNVERIFIED: " + ", ".join(customlib.unverified()) if customlib.unverified() else "None unverified.")
-       + "\nOPEN: LCSC part numbers; MAXM86161 optical-window position (outline 21-100309) for the case.")
+       + "\nJLCPCB pre-order (0 in stock): MDBT50Q-1MV2 (C5118826), MAXM86161AEFD+T (C54021201).")
+
+
+# --------------------------------------------------------------------------- #
+# JLCPCB / LCSC part numbers, checked on jlcpcb.com on 2026-11-26 (stock in brackets).
+# "basic" parts carry no per-part setup fee at JLCPCB.
+LCSC = {
+    # capacitors
+    "C1": "C69335", "C5": "C69335", "C9": "C69335",            # 4.7u 25V X5R 0603 Samsung (490k)
+    "C2": "C96446", "C6": "C96446", "C7": "C96446", "C14": "C96446",  # 10u 25V X5R 0603, basic (4.9M)
+    "C3": "C52923", "C13": "C52923", "C24": "C52923",          # 1u 25V X5R 0402, basic (12M)
+    "C4": "C1525", "C8": "C1525", "C12": "C1525", "C15": "C1525", "C16": "C1525", "C17": "C1525",
+    "C18": "C1525", "C19": "C1525", "C20": "C1525", "C21": "C1525", "C23": "C1525",  # 100n 0402, basic (30M)
+    "C10": "C1554", "C11": "C1554",                            # 20p C0G 0402, basic (1.0M)
+    "C22": "C76599",                                           # 10n C0G 0603 TDK (12.8k)
+    # resistors (0402)
+    "R1": "C25905", "R2": "C25905",                            # 5.1k basic
+    "R3": "C17168", "R25": "C17168", "R26": "C17168",          # 0R basic
+    "R4": "C25741", "R14": "C25741", "R15": "C25741", "R16": "C25741", "R24": "C25741",  # 100k basic
+    "R5": "C25879", "R6": "C25879",                            # 2.2k basic
+    "R7": "C25792", "R8": "C25792", "R9": "C25792", "R10": "C25792",  # 47k basic
+    "R11": "C25867", "R12": "C25117", "R13": "C25117",         # 1.5k, 470 basic
+    "R20": "C25744", "R21": "C11702",                          # 10k, 1k basic
+    "R17": "C25799",                                           # 909k 1% (36.9k)
+    "R18": "C851813", "R19": "C4122762",                       # 499k 0.1% (1.8k), 402k 0.1% (882)
+    "R22": "C4016259", "R23": "C852786",                       # 392k 0.1% (124), 43.2k 0.1% (19.9k)
+    # semiconductors and electromechanical
+    "D1": "C158099", "D2": "C436349", "D3": "C436349",
+    "J1": "C165948", "J5": "C160402", "L1": "C337893",
+    "Q1": "C20512", "Q2": "C20512", "Q3": "C20512",
+    "SW1": "C231329", "SW2": "C231329", "TH1": "C77131", "Y1": "C32346",
+    "U1": "C5118826",   # MDBT50Q-1MV2: 0 in stock, JLCPCB pre-order
+    "U2": "C7519", "U3": "C3682423", "U4": "C2682616", "U5": "C2071859", "U6": "C2689660",
+    "U7": "C54021201",  # MAXM86161AEFD+T: 0 in stock, JLCPCB pre-order
+    "U8": "C2836813", "U9": "C699536", "U10": "C2057772", "U11": "C133819",
+}
+for _p in d.parts:
+    if _p.ref in LCSC:
+        _p.lcsc = LCSC[_p.ref]
+_missing = sorted(p.ref for p in d.parts if not p.dnp and not p.ref.startswith("#") and not p.lcsc)
+if _missing:
+    raise SystemExit("fitted parts without an LCSC number: %s" % ", ".join(_missing))
 
 
 def main():

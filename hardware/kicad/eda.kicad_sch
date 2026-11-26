@@ -2098,7 +2098,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "909k 0.1%"
+		(property "Value" "909k 1%"
 			(at 21.59 54.61 0)
 			(effects
 				(font
@@ -2126,6 +2126,24 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 19.05 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25799"
+			(at 19.05 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "1 % is enough: firmware measures EDA_VREF and EDA_VEXC_SET with the ADC. 909k 0.1 % is not made in 0402"
 			(at 19.05 57.15 0)
 			(hide yes)
 			(effects
@@ -2311,6 +2329,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C851813"
+			(at 25.4 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4ae84fcf-2c49-5062-8105-4f896783c82b")
 		)
@@ -2436,6 +2463,15 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 33.02 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C4122762"
 			(at 33.02 60.96 0)
 			(hide yes)
 			(effects
@@ -2630,6 +2666,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 40.64 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4528e0ad-9dc5-5882-8c3a-16c29c078936")
 		)
@@ -2799,6 +2844,15 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 50.8 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 50.8 60.96 0)
 			(hide yes)
 			(effects
@@ -2984,6 +3038,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C2057772"
+			(at 90.17 48.26 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "MPN" "LPV812DGKR"
 			(at 90.17 48.26 0)
 			(hide yes)
@@ -3155,6 +3218,15 @@
 			)
 		)
 		(property "Description" "Dual operational amplifier, 8kHz GBW, 425 nA/channel quiescent, 100 fA input bias, 300 uV offset max, 1 uV/C, VSSOP-8"
+			(at 139.7 48.26 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2057772"
 			(at 139.7 48.26 0)
 			(hide yes)
 			(effects
@@ -3345,6 +3417,15 @@
 			)
 		)
 		(property "Description" "Dual operational amplifier, 8kHz GBW, 425 nA/channel quiescent, 100 fA input bias, 300 uV offset max, 1 uV/C, VSSOP-8"
+			(at 167.64 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2057772"
 			(at 167.64 55.88 0)
 			(hide yes)
 			(effects
@@ -3610,6 +3691,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C1525"
+			(at 171.45 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "095144bb-b836-5b00-8f07-550cc4cca91a")
 		)
@@ -3831,6 +3921,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C25744"
+			(at 180.34 59.69 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Inside the buffer loop, so no voltage error"
 			(at 180.34 59.69 0)
 			(hide yes)
@@ -3951,6 +4050,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C11702"
+			(at 186.69 59.69 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Series protection. Firmware corrects the I*R drop"
 			(at 186.69 59.69 0)
 			(hide yes)
@@ -4063,6 +4171,15 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 194.31 59.69 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C4016259"
 			(at 194.31 59.69 0)
 			(hide yes)
 			(effects
@@ -4202,6 +4319,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C76599"
+			(at 201.93 59.69 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fc99292d-8d8d-5ef0-86fd-9ed607d2283d")
 		)
@@ -4324,6 +4450,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C852786"
+			(at 210.82 59.69 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "Switched in parallel: 0-22 uA (0-44 uS)"
 			(at 210.82 59.69 0)
 			(hide yes)
@@ -4436,6 +4571,15 @@
 			)
 		)
 		(property "Description" "Single SPST Analog Switch, 5-V/3.3-V, normally OFF, 0.9Ohm Ron, SC-70"
+			(at 237.49 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C133819"
 			(at 237.49 55.88 0)
 			(hide yes)
 			(effects
@@ -4778,6 +4922,15 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 264.16 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 264.16 52.07 0)
 			(hide yes)
 			(effects
@@ -5199,6 +5352,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C160402"
+			(at 308.61 44.45 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "MPN" "SM02B-SRSS-TB"
 			(at 308.61 44.45 0)
 			(hide yes)
@@ -5329,6 +5491,15 @@
 			)
 		)
 		(property "Description" "1-Channel ESD Protection for Super-Speed USB 3.0 Interface, X1SON-2"
+			(at 317.5 53.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C436349"
 			(at 317.5 53.34 0)
 			(hide yes)
 			(effects
@@ -5522,6 +5693,15 @@
 			)
 		)
 		(property "Description" "1-Channel ESD Protection for Super-Speed USB 3.0 Interface, X1SON-2"
+			(at 339.09 53.34 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C436349"
 			(at 339.09 53.34 0)
 			(hide yes)
 			(effects
