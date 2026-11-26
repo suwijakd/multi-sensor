@@ -1,0 +1,227 @@
+(footprint "LED_RGB_NationStar_FC-B1010_1.0x1.0mm"
+	(version 20241229)
+	(generator "wearable_footprints")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "NationStar FC-B1010RGBT-HG 1.0x1.0 mm common-anode RGB LED; pin-1 (anode) dot at top-right. LCSC C158099")
+	(tags "LED RGB 1010 NationStar")
+	(property "Reference" "REF**"
+		(at 0 -1.5 0)
+		(layer "F.SilkS")
+		(uuid "d6c30f29-dc39-5a9f-a5bf-f9400f5a1f53")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "LED_RGB_NationStar_FC-B1010_1.0x1.0mm"
+		(at 0 1.5 0)
+		(layer "F.Fab")
+		(uuid "a159f46f-2358-5e9e-9314-78cbd08675f4")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e40419f2-713d-5982-9ffd-fbd28523c90b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Description" "NationStar FC-B1010RGBT-HG 1.0x1.0 mm common-anode RGB LED; pin-1 (anode) dot at top-right. LCSC C158099"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "34892d93-90fe-5ede-b9e7-4accc2a1f63f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.25 -0.5)
+		(end 0.5 -0.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a9f72abe-152b-554f-88a1-fdd39537c567")
+	)
+	(fp_line
+		(start 0.5 -0.5)
+		(end 0.5 0.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ea49f03a-72b5-51d0-a672-5fc8d9bfdc85")
+	)
+	(fp_line
+		(start 0.5 0.5)
+		(end -0.5 0.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "45ade0f6-5752-5a5e-a9c4-3fcd55d9fc2b")
+	)
+	(fp_line
+		(start -0.5 0.5)
+		(end -0.5 -0.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "295f1048-5183-57df-9dfc-7fa6235fddb9")
+	)
+	(fp_line
+		(start -0.5 -0.25)
+		(end -0.25 -0.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1ed88caf-f1e2-5f73-a7ef-e3bbf5f2e7e4")
+	)
+	(fp_line
+		(start 0.61 -0.61)
+		(end 0.21 -0.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "232d1fc0-390a-51d6-b893-01f9f6ea46fb")
+	)
+	(fp_line
+		(start 0.61 -0.61)
+		(end 0.61 -0.21)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2407c562-1ed9-5aa9-9731-2bba64a24fea")
+	)
+	(fp_line
+		(start 0.61 0.61)
+		(end 0.21 0.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "86d1799d-ecb4-54ad-8b8d-cf66516e9ad3")
+	)
+	(fp_line
+		(start 0.61 0.61)
+		(end 0.61 0.21)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "24cf9eb6-4002-54f2-b79b-f55df6c6c6a8")
+	)
+	(fp_line
+		(start -0.61 0.61)
+		(end -0.21 0.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ea2812a4-d3b5-5a63-b5ac-395ebda24777")
+	)
+	(fp_line
+		(start -0.61 0.61)
+		(end -0.61 0.21)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "08aa2fe6-e8d0-5185-a9f5-b6f6e0429c99")
+	)
+	(fp_circle
+		(center 0.86 -0.61)
+		(end 0.94 -0.61)
+		(stroke
+			(width 0.16)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "0cfd0077-5afb-5db6-9f40-b3210b808ded")
+	)
+	(fp_rect
+		(start -0.7 -0.7)
+		(end 0.7 0.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a8db5cb7-fdfd-5de7-9d7a-02c2544c7fc3")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "a302ab57-6a69-5678-9549-ffa48997c244")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(pad "2" smd roundrect
+		(at 0.325 -0.325)
+		(size 0.3 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "3a2d73c6-3f8b-5c67-9e16-485cd2d289de")
+	)
+	(pad "1" smd roundrect
+		(at 0.325 0.325)
+		(size 0.3 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "2d102514-cc32-57c2-9f95-f70167b0343a")
+	)
+	(pad "4" smd roundrect
+		(at -0.325 0.325)
+		(size 0.3 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "7e4e29a7-ef49-58d3-9d5d-d3659f701bf6")
+	)
+	(pad "3" smd roundrect
+		(at -0.325 -0.325)
+		(size 0.3 0.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "b1391e38-3d8d-59ec-8287-d08ddb25285e")
+	)
+	(embedded_fonts no)
+)
