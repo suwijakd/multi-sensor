@@ -37,6 +37,10 @@ Each session writes two files:
   * session_*_events.csv  — one row per marker: host time, MCU `t_us`, `seq`,
                             type (state/mark) and label. Join to the data on
                             `seq` or `t_us` for exact alignment.
+
+`t_us` is the MCU's raw 32-bit micros() stamp, which wraps every ~71.6 min. The
+CSVs keep it raw; the live plot and marker times use the unwrapped, monotonic
+device time from device_time.py (analyze.py rebuilds the same time base).
 """
 import argparse
 import csv
@@ -48,6 +52,8 @@ from collections import deque
 
 import serial
 import serial.tools.list_ports
+
+from device_time import DeviceClock
 
 # Must match the firmware's "# columns:" line (the leading host_unix_time and
 # the trailing label are added by this script).
@@ -169,16 +175,19 @@ class Recorder:
         self.events_writer = events_writer
         self.events_file = events_file
         self.lock = threading.Lock()
-        self.buffers = {c: deque(maxlen=window_pts) for c in COLUMNS}
+        self.buffers = {c: deque(maxlen=window_pts) for c in COLUMNS + ["t_s"]}
         self.stop_event = threading.Event()
         self.count = 0
         self.drops = 0
         self.marks = 0
         self.last_seq = None
-        self.last_t_us = None
-        self.t0_us = None
+        self.last_t_us = None     # raw uint32 stamp (as sent), for the events CSV
+        self.last_t_s = None      # unwrapped device seconds since the first sample
+        # Unwraps the 32-bit micros() stamp into monotonic device time. Splices
+        # over a device reset (and warns) rather than stopping the recording.
+        self.clock = DeviceClock(on_reset="splice")
         self.current_label = ""   # persistent state, written into every data row
-        self.events = []          # [{t_us, label, kind}] for the live dashboard
+        self.events = []          # [{t_s, label, kind}] for the live dashboard
         # Guided-protocol display state: set by the protocol thread, read by the UI.
         self.proto_active = False
         self.proto_done = False
@@ -219,18 +228,27 @@ class Recorder:
                 continue
 
             seq = int(vals[1])
+            resets = self.clock.resets
+            try:
+                self.clock.update(vals[0], seq)
+            except ValueError:
+                continue  # stamp or seq is not a uint32: corrupt line
+            if self.clock.resets != resets:
+                print(f"\n[time] device reset or out-of-order row at seq={seq} "
+                      f"(t_us={vals[0]:.0f}); time axis spliced, check this session")
             if self.last_seq is not None:
                 gap = seq - self.last_seq - 1
                 if gap > 0:
                     self.drops += gap
             self.last_seq = seq
             self.last_t_us = vals[0]
-            if self.t0_us is None:
-                self.t0_us = vals[0]
+            t_s = self.clock.elapsed_s()
+            self.last_t_s = t_s
 
             with self.lock:
                 for c, v in zip(COLUMNS, vals):
                     self.buffers[c].append(v)
+                self.buffers["t_s"].append(t_s)
 
             if self.count % 500 == 0:
                 self.csv_file.flush()
@@ -242,7 +260,7 @@ class Recorder:
         """Record an event marker. kind='state' sets the persistent label that
         every subsequent data row carries; kind='mark' is a one-off annotation."""
         host_t = time.time()
-        seq, t_us, t0 = self.last_seq, self.last_t_us, self.t0_us
+        seq, t_us, t_s = self.last_seq, self.last_t_us, self.last_t_s
         if kind == "state":
             self.current_label = label
         self.events_writer.writerow([
@@ -254,9 +272,9 @@ class Recorder:
         self.events_file.flush()
         self.marks += 1
         with self.lock:
-            self.events.append({"t_us": t_us, "label": label, "kind": kind})
-        if t_us is not None and t0 is not None:
-            when = f"t={ (t_us - t0) / 1e6:7.2f}s seq={seq}"
+            self.events.append({"t_s": t_s, "label": label, "kind": kind})
+        if t_s is not None:
+            when = f"t={t_s:7.2f}s seq={seq}"
         else:
             when = "t=  --   (no samples yet)"
         tag = "STATE" if kind == "state" else "mark "
@@ -271,7 +289,7 @@ class Recorder:
     def snapshot(self):
         """Thread-safe copy of the ring buffers for the live dashboard."""
         with self.lock:
-            return {c: list(self.buffers[c]) for c in COLUMNS}
+            return {c: list(buf) for c, buf in self.buffers.items()}
 
     def protocol_banner(self):
         """Short live status string for the protocol, or '' if none is running."""
@@ -439,11 +457,9 @@ def run_dashboard(rec, window_seconds, label_map):
         banner = rec.protocol_banner()
         suptitle.set_text((banner + "      |      " if banner else "") + base_title)
         snap = rec.snapshot()
-        t_us = snap["t_us"]
-        if not t_us:
+        ts = snap["t_s"]  # unwrapped device seconds: continuous across micros() wraps
+        if not ts:
             return
-        t0 = rec.t0_us if rec.t0_us is not None else t_us[0]
-        ts = [(x - t0) / 1e6 for x in t_us]
 
         l_ppg.set_data(ts, snap["ppg_raw"])
         l_gsr.set_data(ts, snap["gsr_raw"])
@@ -459,9 +475,9 @@ def run_dashboard(rec, window_seconds, label_map):
             new = rec.events[drawn["n"]:]
             drawn["n"] = len(rec.events)
         for ev in new:
-            if ev["t_us"] is None:
+            if ev["t_s"] is None:
                 continue
-            x = (ev["t_us"] - t0) / 1e6
+            x = ev["t_s"]
             color = color_for(ev)
             for ax in axes:
                 ax.axvline(x, color=color, ls="--", lw=1.0, alpha=0.7)
