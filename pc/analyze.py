@@ -36,6 +36,8 @@ import numpy as np
 import pandas as pd
 from scipy.signal import butter, filtfilt, find_peaks
 
+from device_time import DeviceResetError, unwrap_us
+
 # ---- detection tunables (a few are overridable on the CLI) ----------------- #
 PPG_BAND = (0.5, 4.0)        # Hz, ~30-240 bpm
 SQUAT_BAND = (0.1, 2.0)      # Hz
@@ -60,10 +62,21 @@ def load_session(path):
         if c != "label":
             df[c] = pd.to_numeric(df[c], errors="coerce")
     df["label"] = df["label"].fillna("").astype(str) if "label" in df else ""
-    df = df.dropna(subset=["t_us"]).reset_index(drop=True)
+    df = df.dropna(subset=["t_us"])
     if len(df):
-        df["t_s"] = (df["t_us"] - df["t_us"].iloc[0]) / 1e6
-    return df
+        # t_us is the raw uint32 micros() stamp (wraps every ~71.6 min): unwrap
+        # it into monotonic 64-bit device time, using seq to tell a rollover from
+        # a device reset. The raw column is kept as is.
+        seq = df["seq"] if "seq" in df and df["seq"].notna().all() else None
+        try:
+            t_dev = np.asarray(unwrap_us(df["t_us"], seq), dtype=np.int64)
+        except DeviceResetError as exc:
+            line = int(df.index[exc.index]) + 2  # +header, 1-based
+            raise DeviceResetError(f"{exc} (CSV line {line}); split the session there",
+                                   exc.index) from None
+        df["t_dev_us"] = t_dev
+        df["t_s"] = (t_dev - t_dev[0]) / 1e6
+    return df.reset_index(drop=True)
 
 
 def estimate_fs(t_s):

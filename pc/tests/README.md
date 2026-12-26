@@ -15,6 +15,21 @@ Generates the synthetic session, runs the analysis, and asserts the recovered
 HR / reps / HRR match the injected values (exit code 0 = PASS). Use this after
 changing `analyze.py` to confirm nothing regressed.
 
+## Timestamp wrap (`t_us` rollover)
+
+```bash
+cd pc
+python tests/test_device_time.py        # or: python -m pytest tests/test_device_time.py
+```
+
+The firmware's `t_us` is a uint32 from `micros()` and wraps every ~71.6 min.
+These tests feed synthetic streams that cross the wrap through
+`device_time.py`, `analyze.load_session` and `record.Recorder` (pyserial is
+stubbed if missing), and check that the time axis stays continuous, that the
+raw `t_us` is kept in the CSV, and that device resets are reported rather than
+unwrapped. `make_synthetic_session.generate(..., t0_us=...)` sets the raw
+start value, e.g. `t0_us=2**32 - 45_000_000` wraps 45 s in.
+
 ## Manual / visual check
 
 ```bash

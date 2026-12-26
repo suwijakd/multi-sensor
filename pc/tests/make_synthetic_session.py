@@ -29,8 +29,12 @@ PLAN = [("rest", 30, 72 / 60, 0.0),
         ("rest", 60, 90 / 60, 0.0)]
 
 
-def generate(path, seed=0, fs=100):
-    """Write a synthetic session CSV to `path`. Deterministic for a given seed."""
+def generate(path, seed=0, fs=100, t0_us=0):
+    """Write a synthetic session CSV to `path`. Deterministic for a given seed.
+
+    `t0_us` is the raw micros() value of the first row; the `t_us` column wraps
+    modulo 2**32 like the firmware's, so e.g. t0_us=2**32 - 45_000_000 puts the
+    rollover 45 s into the session."""
     rng = random.Random(seed)
     rows, seq, t = [], 0, 0.0
     for label, dur, hr_hz, squat_hz in PLAN:
@@ -38,7 +42,8 @@ def generate(path, seed=0, fs=100):
             ppg = 2048 + 300 * math.sin(2 * math.pi * hr_hz * t) + rng.gauss(0, 8)
             az = 9.8 + (3.0 * math.sin(2 * math.pi * squat_hz * t) if squat_hz else 0.0) \
                 + rng.gauss(0, 0.05)
-            rows.append([f"{1.7e9 + t:.6f}", int(t * 1e6), seq, round(ppg), 1500,
+            t_us = (t0_us + int(t * 1e6)) % (1 << 32)
+            rows.append([f"{1.7e9 + t:.6f}", t_us, seq, round(ppg), 1500,
                          0.0, 0.0, round(az, 4), 0.0, 0.0, 0.0, "nan", "nan", "nan",
                          "nan", "nan", label])
             seq += 1
